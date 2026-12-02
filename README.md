@@ -53,3 +53,9 @@ style.css    styles (light and dark themes)
 sound.js     sound effects, made with the Web Audio API (no audio files)
 game.js      game logic, maths and canvas drawing
 ```
+<img width="1920" height="1161" alt="screenshot-1-start" src="https://github.com/user-attachments/assets/7baf0d6d-66e2-4728-bb1c-09f99ae2b2ea" />
+<img width="1920" height="1252" alt="screenshot-2-play" src="https://github.com/user-attachments/assets/a8c6bf46-b1a9-4061-81e8-885132296778" />
+<img width="1920" height="1161" alt="screenshot-5-dam-grows" src="https://github.com/user-attachments/assets/0e1bb672-d95c-4919-84af-80b50382dd12" />
+
+
+
