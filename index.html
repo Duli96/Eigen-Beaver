@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eigen Beaver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2715%27 cy=%2714%27 r=%277%27 fill=%27%235e3412%27/%3E%3Ccircle cx=%2749%27 cy=%2714%27 r=%277%27 fill=%27%235e3412%27/%3E%3Cellipse cx=%2732%27 cy=%2734%27 rx=%2723%27 ry=%2722%27 fill=%27%238a5226%27/%3E%3Cellipse cx=%2732%27 cy=%2743%27 rx=%2713%27 ry=%2710%27 fill=%27%23d1a473%27/%3E%3Ccircle cx=%2723.5%27 cy=%2728%27 r=%273.4%27/%3E%3Ccircle cx=%2740.5%27 cy=%2728%27 r=%273.4%27/%3E%3Crect x=%2727.6%27 y=%2744%27 width=%274.2%27 height=%277.5%27 fill=%27%23fff%27/%3E%3Crect x=%2732.2%27 y=%2744%27 width=%274.2%27 height=%277.5%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bv" viewBox="0 0 64 64"><circle cx="15" cy="14" r="7" fill="#5e3412"/><circle cx="49" cy="14" r="7" fill="#5e3412"/><circle cx="15" cy="14" r="3.4" fill="#c98b4e"/><circle cx="49" cy="14" r="3.4" fill="#c98b4e"/><ellipse cx="32" cy="34" rx="23" ry="22" fill="#8a5226"/><path d="M9 38a23 22 0 0 0 46 0z" fill="#73421c"/><ellipse cx="32" cy="43" rx="13" ry="10" fill="#d1a473"/><circle cx="23.5" cy="28" r="3.4" fill="#1a1008"/><circle cx="40.5" cy="28" r="3.4" fill="#1a1008"/><circle cx="24.6" cy="26.8" r="1.1" fill="#fff"/><circle cx="41.6" cy="26.8" r="1.1" fill="#fff"/><ellipse cx="32" cy="37.5" rx="4.6" ry="3.3" fill="#2a160a"/><rect x="27.6" y="44" width="4.2" height="7.5" rx="1.2" fill="#fffdf6" stroke="#cdbb9c" stroke-width=".8"/><rect x="32.2" y="44" width="4.2" height="7.5" rx="1.2" fill="#fffdf6" stroke="#cdbb9c" stroke-width=".8"/></symbol></svg>
+<header><svg aria-hidden="true"><use href="#bv"/></svg><div><h1>Eigen Beaver</h1><p class="sub">Find the calm lines. Build the dam.</p></div><button class="btn snd" id="bSnd" aria-pressed="true" aria-label="Sound on" title="Sound on"></button></header>
+<main>
+<section>
+<div class="stat"><span class="pill" id="pLvl">Part 1 of 5</span><span class="pill" id="pMiss">Mistakes: 0</span></div>
+<div class="pool" id="pool"><canvas id="cv" role="img" aria-label="The beaver's river"></canvas></div>
+<div class="dam" id="dam" role="img" aria-label="Dam progress"><span class="dl">Dam</span><div class="dbar" id="damBar"></div><b id="damN">0 of 7 logs</b></div>
+<div class="key" id="key" hidden><span><i style="background:#fff"></i>Water push</span><span><i style="background:#ffecaa"></i>Leaf trail</span><span><i style="background:var(--pull)"></i>Calm line: pulls</span><span><i style="background:var(--sq)"></i>Calm line: pushes together</span><span><i style="background:var(--zero)"></i>Calm line: no push</span></div>
+</section>
+<section class="panel">
+<div class="say"><svg aria-hidden="true"><use href="#bv"/></svg><div class="bub" id="msg" aria-live="polite"></div></div>
+<div id="vIntro">
+<h2>Help the beaver build a dam</h2>
+<p>Winter is coming. The beaver family needs a dam. But the river pushes logs around!</p>
+<ul><li><b>Turn the log.</b> Drag on the water, or use the slider.</li><li><b>Look at the white arrows.</b> They show how the water pushes the log.</li><li>Do the arrows point <b>straight along the log</b>? Then the log will stay. <b>Drop it!</b></li><li><b>Need help?</b> Tap <b>Float leaves</b> to see where the calm lines are. Tap <b>Show twist</b> to see how much the log turns.</li></ul>
+<button class="btn main" id="bStart">Start building</button>
+</div>
+<div id="vPlay" hidden>
+<h2 id="lvlName">Gentle water</h2>
+<div class="meter" id="meter" hidden><div class="mrow"><span>Twist</span><span id="twV">0°</span></div><div class="track"><div class="zone"></div><div class="fill" id="twF"></div></div></div>
+<div class="row"><button class="btn" id="bMinus" aria-label="Turn the log 1 degree clockwise">−1°</button><input type="range" id="ang" min="0" max="179" step="1" value="30" aria-label="Log angle"><button class="btn" id="bPlus" aria-label="Turn the log 1 degree anticlockwise">+1°</button></div>
+<p class="sub">Log angle: <b id="angV">30°</b></p>
+<div class="grid2"><button class="btn main wide" id="bDrop">Drop log</button><p class="help wide"><b>Need help?</b> <b>Float leaves</b> shows where the calm lines are. <b>Show twist</b> shows how much the log turns.</p><button class="btn" id="bLeaf">Float leaves</button><button class="btn" id="bTw" aria-pressed="false">Show twist</button><button class="btn wide" id="bDone">I found them all</button></div>
+</div>
+<div id="vQuiz" hidden>
+<h2>You found a calm line!</h2>
+<p>Look at the white arrows. What is the water doing to the log?</p>
+<div class="opts" id="opts"><button class="btn" data-k="1">Pulling the ends apart</button><button class="btn" data-k="-1">Pushing the ends together</button><button class="btn" data-k="0">Not pushing at all</button></div>
+<p class="fb" id="qFb" hidden></p>
+<button class="btn main" id="bCont" hidden>Add it to the dam</button>
+</div>
+<div id="vDone" hidden>
+<h2>This part is done!</h2>
+<div class="stars" id="stars"></div>
+<p id="lesson"></p>
+<button class="btn main" id="bNext">Next part</button>
+</div>
+<div id="vEnd" hidden>
+<h2>The dam is finished!</h2>
+<p>The beaver family is safe for winter. Here is what you learned:</p>
+<ul id="lessons"></ul>
+<p>The calm lines have a maths name: <b>eigenvectors</b>. The number that tells you if the water pulls or pushes is called the <b>eigenvalue</b>.</p>
+<button class="btn main" id="bAgain">Play again</button>
+</div>
+<details id="math" hidden><summary>The maths behind this part</summary><div id="mathBody"></div></details>
+<div class="rst" id="rstRow" hidden><button class="btn small" id="bRestart">Restart game</button></div>
+</section>
+</main>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
